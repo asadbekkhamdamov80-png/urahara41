@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unum Market — Zamonaviy Onlayn Do'kon (Kun va Tun mavzusi)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        unum: {
+                            purple: '#7000FF',
+                            purpleDark: '#8B3DFF',
+                            purpleHover: '#5B00D1',
+                            yellow: '#FFE600',
+                            gold: '#FFD60A',
+                            lightBg: '#F4F5F8',
+                            darkBg: '#0B0D13',
+                            darkCard: '#151823',
+                            darkElevated: '#1C2030',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== CSS VARIABLES FOR DAY & NIGHT THEME ==================== */
+        :root {
+            --bg-primary: #F4F5F8;
+            --bg-surface: #FFFFFF;
+            --bg-elevated: #F8F9FC;
+            --bg-glass: rgba(255, 255, 255, 0.82);
+            --text-primary: #14151A;
+            --text-secondary: #686D7A;
+            --border-color: rgba(20, 21, 26, 0.08);
+            --accent-purple: #7000FF;
+            --accent-glow: rgba(112, 0, 255, 0.16);
+            --installment-bg: #FFE600;
+            --installment-text: #14151A;
+            --card-shadow: 0 4px 20px -2px rgba(20, 21, 26, 0.05);
+            --card-hover-shadow: 0 16px 32px -6px rgba(112, 0, 255, 0.16);
+        }
+
+        html.dark {
+            --bg-primary: #0B0D13;
+            --bg-surface: #151823;
+            --bg-elevated: #1D2130;
+            --bg-glass: rgba(17, 20, 30, 0.82);
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-purple: #8B3DFF;
+            --accent-glow: rgba(139, 61, 255, 0.28);
+            --installment-bg: #FFD60A;
+            --installment-text: #0B0D13;
+            --card-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
+            --card-hover-shadow: 0 18px 36px -6px rgba(139, 61, 255, 0.28);
+        }
+
+        /* Smooth theme transitions */
+        body, header, footer, aside, section, article, div, input, select, button {
+            transition: background-color 0.28s ease, border-color 0.28s ease, color 0.22s ease, box-shadow 0.28s ease;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .theme-surface {
+            background-color: var(--bg-surface);
+            border-color: var(--border-color);
+        }
+
+        .theme-elevated {
+            background-color: var(--bg-elevated);
+            border-color: var(--border-color);
+        }
+
+        .theme-glass {
+            background-color: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-color: var(--border-color);
+        }
+
+        .theme-text-muted {
+            color: var(--text-secondary);
+        }
+
+        .theme-border {
+            border-color: var(--border-color);
+        }
+
+        .installment-pill {
+            background-color: var(--installment-bg);
+            color: var(--installment-text);
+        }
+
+        .product-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        .product-card:hover {
+            box-shadow: var(--card-hover-shadow);
+            border-color: var(--accent-purple);
+            transform: translateY(-3px);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.07);
+        }
+
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Heart pop animation */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.38); }
+            75% { transform: scale(0.88); }
+            100% { transform: scale(1); }
+        }
+        .animate-heart {
+            animation: heartPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Animated shine on promo banners */
+        .banner-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .banner-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -70%;
+            width: 25%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: rotate(28deg);
+            transition: all 0.75s ease;
+        }
+        .banner-shine:hover::after {
+            left: 135%;
+        }
+
+        /* Theme switcher sun/moon rotation */
+        .theme-icon-spin {
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        html.dark .theme-icon-spin {
+            transform: rotate(360deg);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-unum-purple selection:text-white pb-16 md:pb-0">
+
+    <!-- ==================== 1. TOP UTILITY BAR ==================== -->
+    <div class="theme-elevated border-b theme-border text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+            <!-- Left: City & Pickup Points -->
+            <div class="flex items-center space-x-5">
+                <div class="relative">
+                    <button id="cityBtn" onclick="toggleCityDropdown()" class="flex items-center space-x-1.5 font-medium hover:text-unum-purple dark:hover:text-unum-purpleDark transition">
+                        <i class="ph-fill ph-map-pin text-unum-purple dark:text-unum-purpleDark text-sm"></i>
+                        <span>Shahar: <strong id="selectedCity" class="underline decoration-dotted underline-offset-2">Toshkent</strong></span>
+                        <i class="ph ph-caret-down text-[10px]"></i>
+                    </button>
+                    <!-- City Dropdown -->
+                    <div id="cityDropdown" class="hidden absolute left-0 mt-2 w-48 theme-surface rounded-2xl shadow-2xl border theme-border py-1.5 z-50">
+                        <button onclick="selectCity('Toshkent')" class="w-full text-left px-4 py-2 text-xs hover:bg-unum-purple/10 hover:text-unum-purple font-semibold flex justify-between items-center">
+                            <span>Toshkent</span> <i class="ph-bold ph-check text-unum-purple"></i>
+                        </button>
+                        <button onclick="selectCity('Samarqand')" class="w-full text-left px-4 py-2 text-xs hover:bg-unum-purple/10 hover:text-unum-purple font-medium">Samarqand</button>
+                        <button onclick="selectCity('Buxoro')" class="w-full text-left px-4 py-2 text-xs hover:bg-unum-purple/10 hover:text-unum-purple font-medium">Buxoro</button>
+                        <button onclick="selectCity('Andijon')" class="w-full text-left px-4 py-2 text-xs hover:bg-unum-purple/10 hover:text-unum-purple font-medium">Andijon</button>
+                        <button onclick="selectCity('Namangan')" class="w-full text-left px-4 py-2 text-xs hover:bg-unum-purple/10 hover:text-unum-purple font-medium">Namangan</button>
+                        <button onclick="selectCity('Farg\'ona')" class="w-full text-left px-4 py-2 text-xs hover:bg-unum-purple/10 hover:text-unum-purple font-medium">Farg'ona</button>
+                    </div>
+                </div>
+                <button onclick="showToast('O\'zbekiston bo\'ylab 480 dan ortiq topshirish punktlari mavjud!')" class="hidden sm:inline-block font-medium theme-text-muted hover:text-unum-purple transition">
+                    Topshirish punktlari
+                </button>
+            </div>
+
+            <!-- Center: Delivery promise -->
+            <div class="hidden md:flex items-center space-x-2 theme-text-muted font-medium">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span>Buyurtmangizni 1 kunda bepul yetkazib beramiz!</span>
+            </div>
+
+            <!-- Right: Seller link & Theme badge -->
+            <div class="flex items-center space-x-4">
+                <button onclick="showToast('Unum Marketda sotuvchi bo\'lish uchun ariza oynasi tez orada ochiladi')" class="hidden sm:inline-block text-unum-purple dark:text-unum-purpleDark font-semibold hover:opacity-80 transition">
+                    Unumda soting
+                </button>
+                <span class="hidden lg:inline-block theme-text-muted">24/7 Qo'llab-quvvatlash</span>
+                <div class="flex items-center space-x-1.5 theme-surface px-2.5 py-0.5 rounded-full border theme-border">
+                    <span class="w-3 h-3 rounded-full bg-gradient-to-b from-sky-500 via-white to-emerald-500 inline-block"></span>
+                    <span class="font-semibold text-[11px]">O'zbekcha</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY GLASSMORPHISM HEADER ==================== -->
+    <header class="sticky top-0 z-40 theme-glass border-b theme-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex items-center justify-between gap-2.5 sm:gap-4">
+                
+                <!-- Animated Brand Logo -->
+                <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center space-x-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#7000FF] via-[#8B3DFF] to-[#B565FF] flex items-center justify-center text-white shadow-lg shadow-unum-purple/30 group-hover:scale-105 group-hover:rotate-3 transition-all duration-300">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 7V13C6 16.3137 8.68629 19 12 19C15.3137 19 18 16.3137 18 13V7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                            <circle cx="12" cy="7" r="2.3" fill="#FFE600"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-[#7000FF] to-[#A855F7] dark:from-[#A855F7] dark:to-[#FFE600] bg-clip-text text-transparent leading-none">unum</span>
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase theme-text-muted leading-tight mt-0.5">market</span>
+                    </div>
+                </a>
+
+                <!-- Catalog Button -->
+                <button id="catalogBtn" onclick="toggleCatalogMenu()" class="hidden md:flex items-center space-x-2 bg-unum-purple/10 dark:bg-unum-purpleDark/20 hover:bg-unum-purple/20 text-unum-purple dark:text-[#C084FC] font-bold px-4 py-2.5 rounded-xl transition shrink-0">
+                    <i id="catalogIcon" class="ph-bold ph-squares-four text-xl"></i>
+                    <span class="text-sm">Katalog</span>
+                </button>
+
+                <!-- Live Search Bar with Instant Autocomplete Dropdown -->
+                <div class="flex-1 max-w-2xl relative">
+                    <div class="flex items-center w-full border theme-border focus-within:border-unum-purple dark:focus-within:border-unum-purpleDark focus-within:ring-4 focus-within:ring-unum-purple/15 rounded-2xl overflow-hidden theme-surface transition">
+                        <i class="ph ph-magnifying-glass text-lg theme-text-muted pl-3.5 hidden sm:inline"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            oninput="handleSearch(this.value)"
+                            onfocus="showSearchSuggestions()"
+                            placeholder="Mahsulotlar, brendlar va turkumlar izlash..." 
+                            class="w-full px-3.5 py-2.5 text-sm bg-transparent focus:outline-none placeholder:text-gray-400 dark:placeholder:text-slate-500"
+                        >
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden px-2 theme-text-muted hover:text-rose-500">
+                            <i class="ph-bold ph-x text-base"></i>
+                        </button>
+                        <button onclick="handleSearch(document.getElementById('searchInput').value); hideSearchSuggestions();" class="bg-unum-purple hover:bg-unum-purpleHover text-white px-4 sm:px-5 py-2.5 transition flex items-center justify-center">
+                            <i class="ph-bold ph-magnifying-glass text-base"></i>
+                        </button>
+                    </div>
+
+                    <!-- Instant Autocomplete Dropdown -->
+                    <div id="searchAutocomplete" class="hidden absolute left-0 right-0 mt-2 theme-surface rounded-2xl shadow-2xl border theme-border overflow-hidden z-50">
+                        <div id="searchAutocompleteList" class="divide-y theme-border max-h-80 overflow-y-auto">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Controls: DAY/NIGHT THEME SWITCHER + Profile + Wishlist + Cart -->
+                <div class="flex items-center space-x-1 sm:space-x-2 shrink-0">
+                    
+                    <!-- PROMINENT ANIMATED DAY/NIGHT THEME SWITCHER -->
+                    <button 
+                        onclick="toggleTheme()" 
+                        id="themeSwitcherBtn"
+                        aria-label="Kun va Tun mavzusini almashtirish"
+                        class="flex items-center space-x-2 px-3 py-2.5 rounded-xl border theme-border theme-elevated hover:border-unum-purple dark:hover:border-unum-purpleDark transition group"
+                        title="Kun / Tun mavzusi"
+                    >
+                        <div class="relative w-5 h-5 flex items-center justify-center theme-icon-spin">
+                            <i id="sunIcon" class="ph-fill ph-sun text-amber-500 text-xl dark:hidden"></i>
+                            <i id="moonIcon" class="ph-fill ph-moon-stars text-indigo-400 text-xl hidden dark:inline"></i>
+                        </div>
+                        <span id="themeLabel" class="hidden xl:inline text-xs font-bold">Kun</span>
+                    </button>
+
+                    <!-- Profile -->
+                    <button onclick="openAuthModal()" class="hidden sm:flex items-center space-x-2 px-3 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition font-semibold text-sm">
+                        <i class="ph ph-user text-xl"></i>
+                        <span id="userHeaderLabel" class="hidden lg:inline">Kirish</span>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <button onclick="toggleDrawer('wishlistDrawer')" class="relative hidden sm:flex items-center space-x-2 px-3 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition font-semibold text-sm">
+                        <i class="ph ph-heart text-xl"></i>
+                        <span class="hidden lg:inline">Saralangan</span>
+                        <span id="wishlistBadge" class="hidden bg-rose-500 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-md min-w-[20px] text-center">0</span>
+                    </button>
+
+                    <!-- Cart -->
+                    <button onclick="toggleDrawer('cartDrawer')" class="relative flex items-center space-x-2 px-3 py-2.5 rounded-xl bg-unum-purple/10 dark:bg-unum-purpleDark/20 hover:bg-unum-purple hover:text-white text-unum-purple dark:text-white transition font-bold text-sm">
+                        <i class="ph-bold ph-shopping-bag text-xl"></i>
+                        <span class="hidden lg:inline">Savat</span>
+                        <span id="cartBadge" class="bg-unum-purple text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded-md min-w-[20px] text-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEGA MENU DROPDOWN (CATALOG) -->
+        <div id="catalogMegaMenu" class="hidden border-t theme-border theme-surface shadow-2xl absolute w-full left-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="border-r theme-border pr-4 space-y-1">
+                    <button onclick="selectCategoryFromMenu('Smartfonlar')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-unum-purple/10 hover:text-unum-purple font-semibold text-sm transition">
+                        <span class="flex items-center gap-2.5"><i class="ph-duotone ph-device-mobile text-lg text-unum-purple"></i> Smartfonlar</span>
+                        <i class="ph ph-caret-right theme-text-muted"></i>
+                    </button>
+                    <button onclick="selectCategoryFromMenu('Noutbuklar')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-unum-purple/10 hover:text-unum-purple font-semibold text-sm transition">
+                        <span class="flex items-center gap-2.5"><i class="ph-duotone ph-laptop text-lg text-unum-purple"></i> Noutbuklar</span>
+                        <i class="ph ph-caret-right theme-text-muted"></i>
+                    </button>
+                    <button onclick="selectCategoryFromMenu('Maishiy texnika')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-unum-purple/10 hover:text-unum-purple font-semibold text-sm transition">
+                        <span class="flex items-center gap-2.5"><i class="ph-duotone ph-washing-machine text-lg text-unum-purple"></i> Maishiy texnika</span>
+                        <i class="ph ph-caret-right theme-text-muted"></i>
+                    </button>
+                    <button onclick="selectCategoryFromMenu('Audio & Gadjets')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-unum-purple/10 hover:text-unum-purple font-semibold text-sm transition">
+                        <span class="flex items-center gap-2.5"><i class="ph-duotone ph-headphones text-lg text-unum-purple"></i> Audio & Gadjets</span>
+                        <i class="ph ph-caret-right theme-text-muted"></i>
+                    </button>
+                    <button onclick="selectCategoryFromMenu('Kiyim-kechak')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-unum-purple/10 hover:text-unum-purple font-semibold text-sm transition">
+                        <span class="flex items-center gap-2.5"><i class="ph-duotone ph-t-shirt text-lg text-unum-purple"></i> Kiyim-kechak</span>
+                        <i class="ph ph-caret-right theme-text-muted"></i>
+                    </button>
+                    <button onclick="selectCategoryFromMenu('Go\'zallik')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-unum-purple/10 hover:text-unum-purple font-semibold text-sm transition">
+                        <span class="flex items-center gap-2.5"><i class="ph-duotone ph-sparkle text-lg text-unum-purple"></i> Go'zallik va parvarish</span>
+                        <i class="ph ph-caret-right theme-text-muted"></i>
+                    </button>
+                </div>
+
+                <div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div>
+                        <h4 class="font-bold text-sm mb-3">Mashhur brendlar</h4>
+                        <ul class="space-y-2 text-xs theme-text-muted">
+                            <li><button onclick="selectCategoryFromMenu('Smartfonlar')" class="hover:text-unum-purple">Apple iPhone 15 / 16 Pro</button></li>
+                            <li><button onclick="selectCategoryFromMenu('Smartfonlar')" class="hover:text-unum-purple">Samsung Galaxy S24 Ultra</button></li>
+                            <li><button onclick="selectCategoryFromMenu('Noutbuklar')" class="hover:text-unum-purple">MacBook Air & Pro M3</button></li>
+                            <li><button onclick="selectCategoryFromMenu('Audio & Gadjets')" class="hover:text-unum-purple">Sony & AirPods Pro</button></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm mb-3">Aqlli uy texnikasi</h4>
+                        <ul class="space-y-2 text-xs theme-text-muted">
+                            <li><button onclick="selectCategoryFromMenu('Maishiy texnika')" class="hover:text-unum-purple">Roborock & Xiaomi changyutgichlar</button></li>
+                            <li><button onclick="selectCategoryFromMenu('Maishiy texnika')" class="hover:text-unum-purple">De'Longhi qahva mashinalari</button></li>
+                            <li><button onclick="selectCategoryFromMenu('Uy-ro\'zg\'or')" class="hover:text-unum-purple">Tefal oshxona to'plamlari</button></li>
+                            <li><button onclick="selectCategoryFromMenu('Uy-ro\'zg\'or')" class="hover:text-unum-purple">Ortopedik yostiq va choyshablar</button></li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-[#7000FF] to-[#A855F7] rounded-2xl p-5 text-white flex flex-col justify-between shadow-lg">
+                        <div>
+                            <span class="inline-block bg-[#FFE600] text-[#14151A] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Unum Nasiya</span>
+                            <h4 class="font-display font-bold text-lg mt-2 leading-snug">0% boshlang'ich to'lov bilan 24 oygacha!</h4>
+                            <p class="text-xs text-white/85 mt-1">Pasport va karta kifoya, 1 daqiqada tasdiqlanadi.</p>
+                        </div>
+                        <button onclick="toggleCatalogMenu(); scrollToProducts();" class="mt-4 bg-white text-[#7000FF] font-bold text-xs py-2.5 px-4 rounded-xl hover:bg-[#FFE600] hover:text-[#14151A] transition w-fit">
+                            Xaridni boshlash
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 3. CATEGORY QUICK NAVIGATION BAR ==================== -->
+    <nav class="theme-surface border-b theme-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="categoryNav" class="flex items-center space-x-2 py-2.5 overflow-x-auto no-scrollbar">
+                <!-- Category pills rendered via JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-16">
+
+        <!-- 4. HERO BENTO / INTERACTIVE CAROUSEL SECTION -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 mb-8">
+            
+            <!-- Left 8 Cols: Main Interactive Carousel -->
+            <div class="lg:col-span-8 relative rounded-3xl overflow-hidden shadow-xl group">
+                <div id="heroSlides" class="flex transition-transform duration-500 ease-out h-full">
+                    
+                    <!-- Slide 1 -->
+                    <div class="w-full shrink-0 bg-gradient-to-br from-[#5200B8] via-[#7000FF] to-[#9D4EDD] text-white p-6 sm:p-9 flex flex-col sm:flex-row items-center justify-between relative banner-shine min-h-[280px] sm:min-h-[340px]">
+                        <div class="max-w-md z-10 text-center sm:text-left">
+                            <div class="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold mb-3 border border-white/15">
+                                <span class="bg-[#FFE600] text-[#14151A] font-extrabold px-2 py-0.5 rounded-full">0-0-12</span>
+                                <span>Boshlang'ich to'lovsiz muddatli to'lov</span>
+                            </div>
+                            <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                                Mega savdo — <span class="text-[#FFE600]">70% gacha</span> chegirmalar!
+                            </h1>
+                            <p class="text-xs sm:text-sm text-white/85 mt-2.5">
+                                Flagman smartfonlar va maishiy texnikalar 1 kunda bepul yetkazib berish bilan.
+                            </p>
+                            <div class="mt-5 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                                <button onclick="scrollToProducts()" class="bg-[#FFE600] hover:bg-yellow-300 text-[#14151A] font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                                    Xarid qilish
+                                </button>
+                                <button onclick="copyPromoCode('UNUM2026')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-semibold text-xs px-3.5 py-3 rounded-xl border border-white/20 transition flex items-center gap-1.5">
+                                    <span>Kod: <strong>UNUM2026</strong></span>
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-5 sm:mt-0 relative z-10">
+                            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=480&q=80" alt="iPhone 15 Pro" class="w-44 h-44 sm:w-56 sm:h-56 object-cover rounded-3xl shadow-2xl border-2 border-white/25 rotate-3 group-hover:rotate-0 transition-transform duration-500" onerror="this.src='https://placehold.co/400x400/7000FF/FFE600?text=Unum+Market'">
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="w-full shrink-0 bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#4C1D95] text-white p-6 sm:p-9 flex flex-col sm:flex-row items-center justify-between relative banner-shine min-h-[280px] sm:min-h-[340px]">
+                        <div class="max-w-md z-10 text-center sm:text-left">
+                            <span class="inline-block bg-emerald-400 text-[#0B0D13] font-extrabold text-[11px] px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+                                Tun va Kun rejimi
+                            </span>
+                            <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                                Kuchli noutbuklar va <span class="text-[#FFE600]">pro-gadjetlar</span>
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-2.5">
+                                MacBook Air M2/M3 va o'yin konsollari uchun maxsus tungi chegirma: <strong>TUN15</strong> (-15%).
+                            </p>
+                            <div class="mt-5">
+                                <button onclick="filterByCategory('Noutbuklar'); scrollToProducts();" class="bg-[#8B3DFF] hover:bg-[#7000FF] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg border border-purple-400/30 transition">
+                                    Noutbuklarni ko'rish
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-5 sm:mt-0 relative z-10">
+                            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=480&q=80" alt="MacBook Air" class="w-52 sm:w-64 h-40 sm:h-48 object-cover rounded-2xl shadow-2xl border border-white/15" onerror="this.src='https://placehold.co/450x320/1E1B4B/FFFFFF?text=Noutbuklar'">
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="w-full shrink-0 bg-gradient-to-br from-[#EA580C] via-[#F97316] to-[#FACC15] text-[#14151A] p-6 sm:p-9 flex flex-col sm:flex-row items-center justify-between relative banner-shine min-h-[280px] sm:min-h-[340px]">
+                        <div class="max-w-md z-10 text-center sm:text-left">
+                            <span class="inline-block bg-[#14151A] text-white font-bold text-[11px] px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+                                Uy shinamligi
+                            </span>
+                            <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                                Aqlli maishiy texnika <span class="text-white">hamyonbop</span> narxlarda
+                            </h2>
+                            <p class="text-xs sm:text-sm font-medium text-[#14151A]/85 mt-2.5">
+                                Robot changyutgichlar va qahva mashinalari oyiga 190 000 so'mdan.
+                            </p>
+                            <div class="mt-5">
+                                <button onclick="filterByCategory('Maishiy texnika'); scrollToProducts();" class="bg-[#14151A] hover:bg-black text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition">
+                                    Texnikalarni tanlash
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-5 sm:mt-0 relative z-10">
+                            <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=480&q=80" alt="Qahva mashinasi" class="w-52 sm:w-64 h-40 sm:h-48 object-cover rounded-2xl shadow-2xl border-2 border-white/40" onerror="this.src='https://placehold.co/450x320/F97316/14151A?text=Texnika'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <button onclick="prevSlide()" aria-label="Oldingi" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#14151A] shadow-md flex items-center justify-center opacity-85 sm:opacity-0 group-hover:opacity-100 transition">
+                    <i class="ph-bold ph-caret-left text-base"></i>
+                </button>
+                <button onclick="nextSlide()" aria-label="Keyingi" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#14151A] shadow-md flex items-center justify-center opacity-85 sm:opacity-0 group-hover:opacity-100 transition">
+                    <i class="ph-bold ph-caret-right text-base"></i>
+                </button>
+
+                <!-- Dots -->
+                <div id="heroDots" class="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center space-x-2">
+                    <button onclick="goToSlide(0)" class="w-6 h-2 rounded-full bg-white transition-all"></button>
+                    <button onclick="goToSlide(1)" class="w-2 h-2 rounded-full bg-white/50 transition-all"></button>
+                    <button onclick="goToSlide(2)" class="w-2 h-2 rounded-full bg-white/50 transition-all"></button>
+                </div>
+            </div>
+
+            <!-- Right 4 Cols: Bento Quick-Action Cards -->
+            <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                <!-- Bento Card 1: 1-Day Delivery -->
+                <div onclick="scrollToProducts()" class="theme-surface border theme-border rounded-3xl p-5 flex items-center justify-between cursor-pointer hover:border-unum-purple transition group shadow-sm">
+                    <div>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
+                            <i class="ph-fill ph-lightning"></i> Tezkor logistika
+                        </span>
+                        <h3 class="font-display font-extrabold text-base sm:text-lg mt-2 group-hover:text-unum-purple transition">
+                            1 kunda bepul yetkazib berish
+                        </h3>
+                        <p class="text-xs theme-text-muted mt-1">Toshkent va barcha viloyat markazlariga</p>
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-unum-purple/10 dark:bg-unum-purpleDark/20 text-unum-purple dark:text-[#C084FC] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="ph-duotone ph-rocket-launch text-3xl"></i>
+                    </div>
+                </div>
+
+                <!-- Bento Card 2: Night Promo Card -->
+                <div onclick="copyPromoCode('TUN15')" class="bg-gradient-to-r from-[#18181B] to-[#2E1065] text-white rounded-3xl p-5 flex items-center justify-between cursor-pointer border border-purple-500/25 shadow-lg group">
+                    <div>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#FFE600] bg-white/10 px-2.5 py-0.5 rounded-full">
+                            <i class="ph-fill ph-moon-stars"></i> Tungi aksiya
+                        </span>
+                        <h3 class="font-display font-extrabold text-base sm:text-lg mt-2">
+                            Promokod: <span class="text-[#FFE600] underline decoration-dotted">TUN15</span>
+                        </h3>
+                        <p class="text-xs text-slate-300 mt-1">Savatda qo'shimcha 15% chegirma oling</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 text-[#FFE600] flex items-center justify-center shrink-0 group-hover:rotate-12 transition-transform">
+                        <i class="ph-bold ph-ticket text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FLASH DEALS / "KUNLIK CHEGIRMALAR" WITH LIVE COUNTDOWN TIMER -->
+        <section class="theme-surface border theme-border rounded-3xl p-5 sm:p-6 mb-9 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <div class="flex items-center flex-wrap gap-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center">
+                            <i class="ph-fill ph-fire text-xl animate-pulse"></i>
+                        </span>
+                        <h2 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">Kunlik chegirmalar</h2>
+                    </div>
+
+                    <!-- Live Countdown Timer -->
+                    <div class="flex items-center space-x-1.5 text-xs font-extrabold">
+                        <span class="theme-text-muted font-medium mr-1">Tugashiga:</span>
+                        <span id="timerHours" class="bg-rose-500 text-white px-2.5 py-1 rounded-lg tabular-nums">08</span>
+                        <span class="text-rose-500">:</span>
+                        <span id="timerMinutes" class="bg-rose-500 text-white px-2.5 py-1 rounded-lg tabular-nums">42</span>
+                        <span class="text-rose-500">:</span>
+                        <span id="timerSeconds" class="bg-rose-500 text-white px-2.5 py-1 rounded-lg tabular-nums">19</span>
+                    </div>
+                </div>
+
+                <button onclick="toggleDiscountOnlyFilter()" id="flashFilterBtn" class="text-xs font-bold text-unum-purple dark:text-[#C084FC] hover:underline flex items-center gap-1 self-start sm:self-auto">
+                    <span>Barcha chegirmalarni ko'rish</span>
+                    <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- 4 Flash Deal Spotlight Cards -->
+            <div id="flashDealsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Populated dynamically from top discounted items -->
+            </div>
+        </section>
+
+        <!-- 6. MAIN CATALOG HEADER, SMART FILTERS & SORTING -->
+        <section id="productsSection">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center space-x-3">
+                    <h2 id="sectionHeading" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        Mashhur mahsulotlar
+                    </h2>
+                    <span id="productCountBadge" class="theme-elevated border theme-border text-xs font-bold px-3 py-1 rounded-full">
+                        16 ta
+                    </span>
+                </div>
+
+                <!-- Smart Filter Controls -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Discount Only Toggle -->
+                    <button id="discountOnlyBtn" onclick="toggleDiscountOnlyFilter()" class="text-xs font-semibold px-3.5 py-2 rounded-xl border theme-border theme-surface hover:border-unum-purple transition flex items-center gap-1.5">
+                        <i class="ph-fill ph-percent text-rose-500"></i>
+                        <span>Faqat chegirmadagilar</span>
+                    </button>
+
+                    <!-- Max Price Filter -->
+                    <div class="relative">
+                        <select id="priceRangeSelect" onchange="handlePriceFilter(this.value)" class="appearance-none theme-surface border theme-border hover:border-unum-purple text-xs font-semibold pl-3.5 pr-8 py-2 rounded-xl focus:outline-none cursor-pointer transition">
+                            <option value="all">Narx: Barchasi</option>
+                            <option value="500000">500 000 so'mgacha</option>
+                            <option value="2000000">2 000 000 so'mgacha</option>
+                            <option value="5000000">5 000 000 so'mgacha</option>
+                        </select>
+                        <i class="ph-bold ph-caret-down text-xs absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none theme-text-muted"></i>
+                    </div>
+
+                    <!-- Sort Dropdown -->
+                    <div class="relative">
+                        <select id="sortSelect" onchange="handleSort(this.value)" class="appearance-none theme-surface border theme-border hover:border-unum-purple text-xs font-semibold pl-3.5 pr-8 py-2 rounded-xl focus:outline-none cursor-pointer transition">
+                            <option value="popular">Saralash: Ommabop</option>
+                            <option value="price-asc">Avval arzonroq</option>
+                            <option value="price-desc">Avval qimmatroq</option>
+                            <option value="rating">Yuqori reyting</option>
+                        </select>
+                        <i class="ph-bold ph-caret-down text-xs absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none theme-text-muted"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT GRID -->
+            <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-5">
+                <!-- Product Cards dynamically rendered here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-16 px-4 theme-surface border theme-border rounded-3xl my-6">
+                <div class="w-20 h-20 mx-auto bg-unum-purple/10 text-unum-purple rounded-full flex items-center justify-center mb-4">
+                    <i class="ph-duotone ph-magnifying-glass text-4xl"></i>
+                </div>
+                <h3 class="text-xl font-bold">Hech narsa topilmadi</h3>
+                <p class="text-sm theme-text-muted mt-1 max-w-md mx-auto">Qidiruv so'zini yoki filtrlarni o'zgartirib ko'ring.</p>
+                <button onclick="resetAllFilters()" class="mt-5 bg-unum-purple hover:bg-unum-purpleHover text-white font-semibold text-sm px-6 py-2.5 rounded-xl transition">
+                    Barcha mahsulotlarni ko'rsatish
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="theme-surface border-t theme-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="font-bold text-sm mb-4">Biz haqimizda</h4>
+                    <ul class="space-y-2.5 text-xs theme-text-muted">
+                        <li><a href="#" onclick="showToast('Topshirish punktlari xaritasi'); return false;" class="hover:text-unum-purple transition">Topshirish punktlari</a></li>
+                        <li><a href="#" onclick="showToast('Unum Marketda 120 dan ortiq bo\'sh ish o\'rinlari mavjud'); return false;" class="hover:text-unum-purple transition">Vakansiyalar</a></li>
+                        <li><a href="#" onclick="showToast('Matbuot xizmati: press@unummarket.uz'); return false;" class="hover:text-unum-purple transition">Yangiliklar va blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm mb-4">Foydalanuvchilarga</h4>
+                    <ul class="space-y-2.5 text-xs theme-text-muted">
+                        <li><a href="#" onclick="showToast('Aloqa markazi: +998 71 200-70-07'); return false;" class="hover:text-unum-purple transition">Biz bilan bog'lanish</a></li>
+                        <li><a href="#" onclick="showToast('Savol-javoblar bo\'limi'); return false;" class="hover:text-unum-purple transition">Savol-javob</a></li>
+                        <li><a href="#" onclick="showToast('Muddatli to\'lov shartlari: 3, 6, 12, 24 oy'); return false;" class="hover:text-unum-purple transition">Unum Nasiya shartlari</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm mb-4">Tadbirkorlarga</h4>
+                    <ul class="space-y-2.5 text-xs theme-text-muted">
+                        <li><a href="#" onclick="showToast('Sotuvchi kabinetiga kirish'); return false;" class="hover:text-unum-purple transition">Unumda soting</a></li>
+                        <li><a href="#" onclick="showToast('Sotuvchi kabineti'); return false;" class="hover:text-unum-purple transition">Sotuvchi kabinetiga kirish</a></li>
+                        <li><a href="#" onclick="showToast('Franshiza hamkorlik dasturi'); return false;" class="hover:text-unum-purple transition">Topshirish punktini ochish</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm mb-4">Unum ijtimoiy tarmoqlarda</h4>
+                    <div class="flex items-center space-x-3 mb-5">
+                        <a href="#" onclick="showToast('Telegram kanalimiz: @unummarket_uz'); return false;" class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center hover:opacity-90 transition">
+                            <i class="ph-fill ph-telegram-logo text-lg"></i>
+                        </a>
+                        <a href="#" onclick="showToast('Instagram sahifamiz: @unummarket.uz'); return false;" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center hover:opacity-90 transition">
+                            <i class="ph-fill ph-instagram-logo text-lg"></i>
+                        </a>
+                        <a href="#" onclick="showToast('YouTube kanalimiz'); return false;" class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center hover:opacity-90 transition">
+                            <i class="ph-fill ph-youtube-logo text-lg"></i>
+                        </a>
+                    </div>
+                    <p class="text-xs theme-text-muted">Qo'llab-quvvatlash xizmati:</p>
+                    <p class="text-sm font-bold mt-0.5">+998 (71) 200-70-07</p>
+                </div>
+            </div>
+
+            <div class="border-t theme-border mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs theme-text-muted gap-4">
+                <div class="flex items-center space-x-4">
+                    <span class="font-semibold">Maxfiylik kelishuvi</span>
+                    <span>Foydalanuvchi kelishuvi</span>
+                </div>
+                <p>© 2026 «UNUM MARKET» XK MChJ. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 8. MOBILE STICKY BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 theme-glass border-t theme-border px-2 py-1.5 flex items-center justify-around">
+        <button onclick="resetAllFilters(); window.scrollTo({top:0, behavior:'smooth'});" class="flex flex-col items-center py-1 px-2 text-unum-purple dark:text-[#C084FC]">
+            <i class="ph-fill ph-house text-xl"></i>
+            <span class="text-[10px] font-bold mt-0.5">Bosh sahifa</span>
+        </button>
+        <button onclick="toggleCatalogMenu()" class="flex flex-col items-center py-1 px-2 theme-text-muted hover:text-unum-purple">
+            <i class="ph ph-squares-four text-xl"></i>
+            <span class="text-[10px] font-semibold mt-0.5">Katalog</span>
+        </button>
+        <button onclick="toggleDrawer('cartDrawer')" class="relative flex flex-col items-center py-1 px-2 theme-text-muted hover:text-unum-purple">
+            <i class="ph ph-shopping-bag text-xl"></i>
+            <span id="mobileCartBadge" class="absolute top-0.5 right-1 bg-unum-purple text-white text-[9px] font-extrabold px-1 rounded-full">0</span>
+            <span class="text-[10px] font-semibold mt-0.5">Savat</span>
+        </button>
+        <button onclick="toggleDrawer('wishlistDrawer')" class="relative flex flex-col items-center py-1 px-2 theme-text-muted hover:text-unum-purple">
+            <i class="ph ph-heart text-xl"></i>
+            <span id="mobileWishBadge" class="hidden absolute top-0.5 right-2 bg-rose-500 text-white text-[9px] font-extrabold px-1 rounded-full">0</span>
+            <span class="text-[10px] font-semibold mt-0.5">Saralangan</span>
+        </button>
+        <button onclick="openAuthModal()" class="flex flex-col items-center py-1 px-2 theme-text-muted hover:text-unum-purple">
+            <i class="ph ph-user text-xl"></i>
+            <span class="text-[10px] font-semibold mt-0.5">Profil</span>
+        </button>
+    </nav>
+
+    <!-- ==================== OVERLAY BACKDROP ==================== -->
+    <div id="backdrop" onclick="closeAllOverlays()" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity"></div>
+
+    <!-- ==================== 9. SHOPPING CART SLIDE-OVER DRAWER ==================== -->
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[440px] theme-surface z-50 shadow-2xl border-l theme-border transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-5 py-4 border-b theme-border flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <h3 class="font-display text-lg font-extrabold">Savatingiz</h3>
+                <span id="cartDrawerCount" class="bg-unum-purple/10 text-unum-purple dark:text-[#C084FC] text-xs font-bold px-2.5 py-0.5 rounded-full">0 mahsulot</span>
+            </div>
+            <button onclick="toggleDrawer('cartDrawer')" class="w-9 h-9 rounded-xl theme-elevated flex items-center justify-center hover:text-rose-500">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Free Delivery Progress Bar -->
+        <div class="theme-elevated px-5 py-3 border-b theme-border">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+                <span id="deliveryProgressText" class="font-medium">Bepul yetkazib berishgacha yana <strong>250 000 so'm</strong> qoldi</span>
+                <i class="ph-duotone ph-truck text-unum-purple text-base"></i>
+            </div>
+            <div class="w-full h-2 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div id="deliveryProgressBar" class="h-full bg-gradient-to-r from-[#7000FF] to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+        <!-- Cart Summary & Promo -->
+        <div id="cartFooter" class="border-t theme-border p-5 theme-surface space-y-3.5">
+            <div class="flex items-center space-x-2">
+                <input type="text" id="promoInput" placeholder="Promokod: UNUM2026 yoki TUN15" class="flex-1 text-xs theme-elevated border theme-border rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-unum-purple uppercase">
+                <button onclick="applyPromoCode()" class="bg-unum-purple/15 hover:bg-unum-purple hover:text-white text-unum-purple dark:text-[#C084FC] font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                    Qo'llash
+                </button>
+            </div>
+            <div id="promoAppliedBanner" class="hidden text-xs text-emerald-600 dark:text-emerald-400 font-semibold flex items-center justify-between bg-emerald-500/10 px-3 py-1.5 rounded-lg">
+                <span id="promoAppliedText"><i class="ph-fill ph-check-circle"></i> Promokod qo'llandi!</span>
+                <button onclick="removePromoCode()" class="underline theme-text-muted hover:text-rose-500">Bekor qilish</button>
+            </div>
+
+            <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between theme-text-muted">
+                    <span>Mahsulotlar qiymati:</span>
+                    <span id="cartSubtotal">0 so'm</span>
+                </div>
+                <div id="cartDiscountRow" class="hidden flex justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
+                    <span>Promokod chegirmasi:</span>
+                    <span id="cartDiscountAmount">-0 so'm</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold pt-1.5 border-t theme-border">
+                    <span>Jami to'lov:</span>
+                    <span id="cartTotal">0 so'm</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" class="w-full bg-unum-purple hover:bg-unum-purpleHover text-white font-bold text-sm py-3.5 rounded-xl shadow-lg shadow-unum-purple/30 transition flex items-center justify-center space-x-2">
+                <span>Rasmiylashtirish</span>
+                <i class="ph-bold ph-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== 10. WISHLIST SLIDE-OVER DRAWER ==================== -->
+    <aside id="wishlistDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] theme-surface z-50 shadow-2xl border-l theme-border transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-5 py-4 border-b theme-border flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <h3 class="font-display text-lg font-extrabold">Saralanganlar</h3>
+                <span id="wishlistDrawerCount" class="bg-rose-500/15 text-rose-500 text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="clearWishlist()" class="text-xs theme-text-muted hover:text-rose-500 font-semibold">Tozalash</button>
+                <button onclick="toggleDrawer('wishlistDrawer')" class="w-9 h-9 rounded-xl theme-elevated flex items-center justify-center">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+        </div>
+        <div id="wishlistItemsList" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+    </aside>
+
+    <!-- ==================== 11. PRODUCT QUICK-VIEW MODAL & INSTALLMENT CALCULATOR ==================== -->
+    <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="theme-surface border theme-border rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+            <button onclick="closeQuickView()" class="absolute right-4 top-4 z-10 w-9 h-9 rounded-full theme-elevated flex items-center justify-center hover:text-rose-500 transition">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+            <div id="quickViewContent" class="p-6 sm:p-8"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 12. CHECKOUT MODAL ==================== -->
+    <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="theme-surface border theme-border rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+            <button onclick="closeCheckoutModal()" class="absolute right-4 top-4 w-9 h-9 rounded-full theme-elevated flex items-center justify-center">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+
+            <div class="flex items-center space-x-2.5 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-unum-purple/15 text-unum-purple flex items-center justify-center">
+                    <i class="ph-duotone ph-bag-check text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-extrabold">Buyurtmani rasmiylashtirish</h3>
+                    <p class="text-xs theme-text-muted">Yetkazib berish usuli va to'lov turini tanlang</p>
+                </div>
+            </div>
+
+            <form onsubmit="submitOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1">Ism va familiyangiz</label>
+                    <input type="text" required placeholder="Masalan: Sardor Rahimov" class="w-full theme-elevated border theme-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-unum-purple">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Telefon raqamingiz</label>
+                    <input type="tel" required value="+998 " class="w-full theme-elevated border theme-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-unum-purple">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Yetkazib berish usuli</label>
+                    <select class="w-full theme-elevated border theme-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-unum-purple">
+                        <option>Topshirish punkti (Chilonzor, Qatortol ko'chasi) — Ertaga BEPUL</option>
+                        <option>Topshirish punkti (Yunusobod, Amir Temur 108) — Ertaga BEPUL</option>
+                        <option>Kuryer orqali eshikgacha yetkazish — Ertaga</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">To'lov turi</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="border-2 border-unum-purple bg-unum-purple/10 rounded-xl p-3 cursor-pointer flex items-center space-x-2">
+                            <input type="radio" name="payMethod" checked class="accent-unum-purple">
+                            <span class="text-xs font-bold">Uzcard / Humo</span>
+                        </label>
+                        <label class="border theme-border theme-elevated rounded-xl p-3 cursor-pointer flex items-center space-x-2 hover:border-unum-purple">
+                            <input type="radio" name="payMethod" class="accent-unum-purple">
+                            <span class="text-xs font-bold">Unum Nasiya (0-0-12)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="theme-elevated border theme-border p-4 rounded-2xl flex items-center justify-between">
+                    <span class="text-xs font-semibold theme-text-muted">To'lanadigan summa:</span>
+                    <span id="checkoutTotalAmount" class="text-lg font-extrabold text-unum-purple dark:text-[#C084FC]">0 so'm</span>
+                </div>
+
+                <button type="submit" class="w-full bg-unum-purple hover:bg-unum-purpleHover text-white font-bold text-sm py-3.5 rounded-xl shadow-lg shadow-unum-purple/25 transition">
+                    Buyurtmani tasdiqlash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 13. AUTH MODAL ==================== -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="theme-surface border theme-border rounded-3xl max-w-sm w-full shadow-2xl p-6 sm:p-7 relative text-center">
+            <button onclick="closeAuthModal()" class="absolute right-4 top-4 w-8 h-8 rounded-full theme-elevated flex items-center justify-center">
+                <i class="ph-bold ph-x"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-unum-purple text-white flex items-center justify-center mx-auto mb-3 shadow-md">
+                <i class="ph-bold ph-user text-2xl"></i>
+            </div>
+            <h3 class="font-display text-xl font-extrabold">Kabinetga kirish</h3>
+            <p class="text-xs theme-text-muted mt-1">Telefon raqamingizni kiriting — SMS kod yuboramiz</p>
+            <form onsubmit="handleLogin(event)" class="mt-5 space-y-3.5 text-left">
+                <div>
+                    <label class="text-xs font-semibold theme-text-muted">Ismingiz</label>
+                    <input type="text" id="authNameInput" required placeholder="Azizbek" class="mt-1 w-full theme-elevated border theme-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-unum-purple">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold theme-text-muted">Telefon raqam</label>
+                    <input type="tel" required value="+998 " class="mt-1 w-full theme-elevated border theme-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-unum-purple">
+                </div>
+                <button type="submit" class="w-full bg-unum-purple hover:bg-unum-purpleHover text-white font-bold text-sm py-3 rounded-xl transition">
+                    Kirish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 14. TOAST NOTIFICATION ==================== -->
+    <div id="toastNotification" class="fixed bottom-16 md:bottom-6 right-4 sm:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#14151A] dark:bg-[#1E2235] text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 border border-white/10 max-w-sm">
+            <div class="w-7 h-7 rounded-full bg-unum-purple flex items-center justify-center shrink-0">
+                <i class="ph-bold ph-check text-white text-sm"></i>
+            </div>
+            <span id="toastMessage" class="text-xs sm:text-sm font-medium">Amal bajarildi</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // 1. RICH PRODUCT CATALOG (16 Realistic Items)
+        const productsData = [
+            {
+                id: 1,
+                title: "Smartfon Apple iPhone 15 Pro Max, Natural Titanium",
+                category: "Smartfonlar",
+                basePrice: 15890000,
+                oldPrice: 18200000,
+                rating: 4.9,
+                reviews: 418,
+                discountPct: 13,
+                tag: "Original",
+                tagColor: "bg-sky-500 text-white",
+                flashStockPct: 78,
+                images: [
+                    "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Natural Titanium", "Black Titanium", "Blue Titanium"],
+                variants: [
+                    { label: "256 GB", delta: 0 },
+                    { label: "512 GB", delta: 2100000 },
+                    { label: "1 TB", delta: 4300000 }
+                ],
+                specs: ["Displey: 6.7\" Super Retina XDR 120Hz", "Protsessor: Apple A17 Pro (3 nm)", "Kamera: 48 MP asosiy + 5x optik zum", "Kafolat: 1 yil rasmiy"]
+            },
+            {
+                id: 2,
+                title: "Simsiz quloqchinlar Apple AirPods Pro (2-avlod) USB-C",
+                category: "Audio & Gadjets",
+                basePrice: 2890000,
+                oldPrice: 3650000,
+                rating: 4.9,
+                reviews: 912,
+                discountPct: 21,
+                tag: "Top",
+                tagColor: "bg-unum-purple text-white",
+                flashStockPct: 85,
+                images: [
+                    "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Oq"],
+                variants: [{ label: "Standart USB-C", delta: 0 }],
+                specs: ["Shovqinni bosish: Faol ANC (2x kuchli)", "Avtonomlik: 30 soatgacha", "Himoya: IP54 chang va suvdan"]
+            },
+            {
+                id: 3,
+                title: "Noutbuk Apple MacBook Air 13 M2, Midnight",
+                category: "Noutbuklar",
+                basePrice: 12490000,
+                oldPrice: 14800000,
+                rating: 5.0,
+                reviews: 274,
+                discountPct: 16,
+                tag: "Original",
+                tagColor: "bg-sky-500 text-white",
+                flashStockPct: 64,
+                images: [
+                    "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Midnight", "Starlight", "Space Gray"],
+                variants: [
+                    { label: "8/256 GB", delta: 0 },
+                    { label: "16/512 GB", delta: 2900000 }
+                ],
+                specs: ["Chip: Apple M2 (8-yadro CPU)", "Ekran: 13.6\" Liquid Retina 500 nit", "Batareya: 18 soatgacha video"]
+            },
+            {
+                id: 4,
+                title: "Robot changyutgich Xiaomi Robot Vacuum S10+, nam tozalash",
+                category: "Maishiy texnika",
+                basePrice: 3650000,
+                oldPrice: 4850000,
+                rating: 4.8,
+                reviews: 339,
+                discountPct: 25,
+                tag: "Top",
+                tagColor: "bg-unum-purple text-white",
+                flashStockPct: 91,
+                images: [
+                    "https://images.unsplash.com/photo-1589894404892-7310b92ea7a2?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Oq", "Qora"],
+                variants: [{ label: "Global Versiya", delta: 0 }],
+                specs: ["So'rish quvvati: 4000 Pa", "Navigatsiya: LDS lazerli xarita", "Akkumulyator: 5200 mA/soat"]
+            },
+            {
+                id: 5,
+                title: "Smartfon Samsung Galaxy S24 Ultra 5G, Titanium Gray",
+                category: "Smartfonlar",
+                basePrice: 14350000,
+                oldPrice: 16500000,
+                rating: 4.9,
+                reviews: 356,
+                discountPct: 13,
+                tag: "Original",
+                tagColor: "bg-sky-500 text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Titanium Gray", "Titanium Black", "Titanium Violet"],
+                variants: [
+                    { label: "12/256 GB", delta: 0 },
+                    { label: "12/512 GB", delta: 1750000 }
+                ],
+                specs: ["Galaxy AI sun'iy intellekt", "Kamera: 200 MP + S-Pen stilus", "Protsessor: Snapdragon 8 Gen 3"]
+            },
+            {
+                id: 6,
+                title: "Qahva mashinasi De'Longhi Magnifica S avtomatik kapuchinator",
+                category: "Maishiy texnika",
+                basePrice: 5490000,
+                oldPrice: 6900000,
+                rating: 4.9,
+                reviews: 158,
+                discountPct: 20,
+                tag: "Top",
+                tagColor: "bg-unum-purple text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Qora", "Kumushrang"],
+                variants: [{ label: "1450 Vt", delta: 0 }],
+                specs: ["Bosim: 15 bar", "Qahva maydalagich: 13 daraja", "Bir tugmada Espresso va Cappuccino"]
+            },
+            {
+                id: 7,
+                title: "Aqlli soat Samsung Galaxy Watch 6 Classic 47mm",
+                category: "Audio & Gadjets",
+                basePrice: 3190000,
+                oldPrice: 3990000,
+                rating: 4.8,
+                reviews: 205,
+                discountPct: 20,
+                tag: "Original",
+                tagColor: "bg-sky-500 text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Qora", "Kumushrang"],
+                variants: [
+                    { label: "43 mm", delta: -200000 },
+                    { label: "47 mm", delta: 0 }
+                ],
+                specs: ["Aylanuvchi mexanik bezel", "Himoya: IP68 / 5ATM", "EKG, puls va uyqu monitoringi"]
+            },
+            {
+                id: 8,
+                title: "Erkaklar krossovkasi Nike Air Max Pulse, sport va kundalik",
+                category: "Kiyim-kechak",
+                basePrice: 1150000,
+                oldPrice: 1620000,
+                rating: 4.7,
+                reviews: 184,
+                discountPct: 29,
+                tag: "Top",
+                tagColor: "bg-unum-purple text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Qizil/Oq", "Qora", "Kulrang"],
+                variants: [
+                    { label: "41 o'lcham", delta: 0 },
+                    { label: "42 o'lcham", delta: 0 },
+                    { label: "43 o'lcham", delta: 0 }
+                ],
+                specs: ["Yengil nafas oluvchi tekstil", "Air amortizatsiya yostig'i", "Original qadoqda"]
+            },
+            {
+                id: 9,
+                title: "O'yin noutbuki ASUS ROG Strix G16 RTX 4060 165Hz",
+                category: "Noutbuklar",
+                basePrice: 16400000,
+                oldPrice: 18900000,
+                rating: 4.9,
+                reviews: 129,
+                discountPct: 13,
+                tag: "Top",
+                tagColor: "bg-unum-purple text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Eclipse Gray"],
+                variants: [
+                    { label: "16/512 GB RTX 4060", delta: 0 },
+                    { label: "32/1 TB RTX 4070", delta: 3400000 }
+                ],
+                specs: ["CPU: Intel Core i7-13650HX", "GPU: NVIDIA GeForce RTX 4060 8GB", "Ekran: 16\" FHD+ 165Hz IPS"]
+            },
+            {
+                id: 10,
+                title: "Yuz parvarishi to'plami La Roche-Posay Effaclar Duo+ 3-in-1",
+                category: "Go'zallik",
+                basePrice: 385000,
+                oldPrice: 510000,
+                rating: 4.9,
+                reviews: 648,
+                discountPct: 25,
+                tag: "Original",
+                tagColor: "bg-sky-500 text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Standart"],
+                variants: [{ label: "200 ml + 40 ml", delta: 0 }],
+                specs: ["Ishlab chiqarilgan: Fransiya", "Teri turi: Yog'li va muammoli", "Dermatologik sinovdan o'tgan"]
+            },
+            {
+                id: 11,
+                title: "Oshxona qozon-tova to'plami Tefal Ingenio 8 predmet",
+                category: "Uy-ro'zg'or",
+                basePrice: 1490000,
+                oldPrice: 2150000,
+                rating: 4.9,
+                reviews: 317,
+                discountPct: 31,
+                tag: "Top",
+                tagColor: "bg-unum-purple text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Qora"],
+                variants: [{ label: "8 predmet", delta: 0 }],
+                specs: ["Titanium Anti-Scratch qoplama", "Induksion plitalarga mos", "Yechiladigan universal tutqich"]
+            },
+            {
+                id: 12,
+                title: "Simsiz quloqchinlar Sony WH-1000XM5 Noise Cancelling",
+                category: "Audio & Gadjets",
+                basePrice: 4190000,
+                oldPrice: 4950000,
+                rating: 5.0,
+                reviews: 289,
+                discountPct: 15,
+                tag: "Original",
+                tagColor: "bg-sky-500 text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Qora", "Kumushrang"],
+                variants: [{ label: "Standart", delta: 0 }],
+                specs: ["8 ta mikrofonli shovqin bosish", "Batareya: 30 soat", "Hi-Res Audio va LDAC qo'llab-quvvatlovi"]
+            },
+            {
+                id: 13,
+                title: "Erkaklar hudisi Oversize 100% o'zbek paxtasi, 3-ip flis",
+                category: "Kiyim-kechak",
+                basePrice: 219000,
+                oldPrice: 330000,
+                rating: 4.8,
+                reviews: 452,
+                discountPct: 34,
+                tag: "Top",
+                tagColor: "bg-unum-purple text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Qora", "To'q yashil", "Kulrang"],
+                variants: [
+                    { label: "M", delta: 0 },
+                    { label: "L", delta: 0 },
+                    { label: "XL", delta: 0 }
+                ],
+                specs: ["100% tabiiy paxta", "Zichligi: 340 gr/m²", "Yuvilganda kirishmaydi"]
+            },
+            {
+                id: 14,
+                title: "Parfyumeriya suvi Chanel Bleu de Chanel EDP 100 ml",
+                category: "Go'zallik",
+                basePrice: 1850000,
+                oldPrice: 2300000,
+                rating: 4.9,
+                reviews: 221,
+                discountPct: 20,
+                tag: "Original",
+                tagColor: "bg-sky-500 text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["100 ml"],
+                variants: [
+                    { label: "50 ml", delta: -450000 },
+                    { label: "100 ml", delta: 0 }
+                ],
+                specs: ["Turkum: Yog'ochli-aromatik", "Saqlanish vaqti: 12 soatgacha", "Original shtrix-kod"]
+            },
+            {
+                id: 15,
+                title: "Ortopedik yostiq Memory Foam, bo'yin uchun ergonomik",
+                category: "Uy-ro'zg'or",
+                basePrice: 189000,
+                oldPrice: 295000,
+                rating: 4.7,
+                reviews: 514,
+                discountPct: 36,
+                tag: "Top",
+                tagColor: "bg-unum-purple text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Oq"],
+                variants: [{ label: "60 x 40 sm", delta: 0 }],
+                specs: ["Xotira effektli ko'pik", "Bambuk tolali yumshoq jild", "Tinch va sog'lom uyqu uchun"]
+            },
+            {
+                id: 16,
+                title: "Smartfon Xiaomi Redmi Note 13 Pro+ 5G, Aurora Purple",
+                category: "Smartfonlar",
+                basePrice: 4490000,
+                oldPrice: 5200000,
+                rating: 4.8,
+                reviews: 610,
+                discountPct: 14,
+                tag: "Top",
+                tagColor: "bg-unum-purple text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80"
+                ],
+                colors: ["Aurora Purple", "Midnight Black"],
+                variants: [
+                    { label: "8/256 GB", delta: 0 },
+                    { label: "12/512 GB", delta: 550000 }
+                ],
+                specs: ["Kamera: 200 MP OIS", "Quvvatlash: 120W HyperCharge (19 daqiqada 100%)", "Himoya: IP68 suvdan"]
+            }
+        ];
+
+        const categories = [
+            { name: "Barchasi", icon: "ph-squares-four" },
+            { name: "Smartfonlar", icon: "ph-device-mobile" },
+            { name: "Noutbuklar", icon: "ph-laptop" },
+            { name: "Maishiy texnika", icon: "ph-washing-machine" },
+            { name: "Audio & Gadjets", icon: "ph-headphones" },
+            { name: "Kiyim-kechak", icon: "ph-t-shirt" },
+            { name: "Go'zallik", icon: "ph-sparkle" },
+            { name: "Uy-ro'zg'or", icon: "ph-armchair" }
+        ];
+
+        // 2. APPLICATION STATE
+        let state = {
+            selectedCategory: "Barchasi",
+            searchQuery: "",
+            sortBy: "popular",
+            discountOnly: false,
+            maxPrice: "all",
+            cart: [], // [{ id, qty, color, variant, unitPrice }]
+            wishlist: [1, 3, 4],
+            promoCode: null, // 'UNUM2026' (10%) or 'TUN15' (15%)
+            currentSlide: 0
+        };
+
+        // 3. FORMATTING HELPERS
+        function formatSom(amount) {
+            return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+        }
+
+        function calcMonthlyInstallment(price, months = 12) {
+            const monthly = Math.round(price / months);
+            return monthly.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm/oyiga";
+        }
+
+        // 4. DAY & NIGHT THEME SYSTEM (localStorage + system detection)
+        function initTheme() {
+            const savedTheme = localStorage.getItem('unum_theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+            applyTheme(isDark, false);
+        }
+
+        function applyTheme(isDark, notify = true) {
+            const html = document.documentElement;
+            const label = document.getElementById('themeLabel');
+            if (isDark) {
+                html.classList.add('dark');
+                localStorage.setItem('unum_theme', 'dark');
+                if (label) label.textContent = "Tun";
+                if (notify) showToast("Tun mavzusi yoqildi 🌙");
+            } else {
+                html.classList.remove('dark');
+                localStorage.setItem('unum_theme', 'light');
+                if (label) label.textContent = "Kun";
+                if (notify) showToast("Kun mavzusi yoqildi ☀️");
+            }
+        }
+
+        function toggleTheme() {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            applyTheme(!isCurrentlyDark, true);
+        }
+
+        // 5. INITIALIZATION ON WINDOW LOAD
+        window.onload = function () {
+            initTheme();
+            renderCategories();
+            renderFlashDeals();
+            renderProducts();
+            updateCartUI();
+            updateWishlistUI();
+            startCarouselAutoPlay();
+            startFlashTimer();
+        };
+
+        // 6. FLASH DEALS & COUNTDOWN TIMER
+        function startFlashTimer() {
+            let totalSeconds = 8 * 3600 + 42 * 60 + 19;
+            setInterval(() => {
+                if (totalSeconds <= 0) totalSeconds = 12 * 3600;
+                totalSeconds--;
+                const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+                const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+                const s = String(totalSeconds % 60).padStart(2, '0');
+                document.getElementById('timerHours').textContent = h;
+                document.getElementById('timerMinutes').textContent = m;
+                document.getElementById('timerSeconds').textContent = s;
+            }, 1000);
+        }
+
+        function renderFlashDeals() {
+            const flashItems = productsData.slice(0, 4);
+            const grid = document.getElementById('flashDealsGrid');
+            grid.innerHTML = flashItems.map(p => `
+                <div onclick="openQuickView(${p.id})" class="theme-elevated border theme-border rounded-2xl p-3 flex items-center gap-3.5 cursor-pointer hover:border-rose-500/60 transition group">
+                    <div class="relative w-20 h-20 rounded-xl overflow-hidden bg-white shrink-0">
+                        <img src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        <span class="absolute bottom-1 left-1 bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-md">-${p.discountPct}%</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs font-semibold line-clamp-1 group-hover:text-unum-purple transition">${p.title}</h4>
+                        <div class="text-sm font-extrabold mt-1">${formatSom(p.basePrice)}</div>
+                        <div class="text-[11px] theme-text-muted line-through">${formatSom(p.oldPrice)}</div>
+                        <!-- Limited Stock Progress Bar -->
+                        <div class="mt-2">
+                            <div class="flex justify-between text-[10px] font-semibold mb-0.5">
+                                <span class="text-rose-500">Sotildi: ${p.flashStockPct}%</span>
+                                <span class="theme-text-muted">Cheklangan</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full" style="width: ${p.flashStockPct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 7. CATEGORY NAVIGATION & FILTERING
+        function renderCategories() {
+            const nav = document.getElementById('categoryNav');
+            nav.innerHTML = categories.map(cat => {
+                const isActive = state.selectedCategory === cat.name;
+                return `
+                    <button 
+                        onclick="filterByCategory('${cat.name}')"
+                        class="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+                            isActive 
+                            ? 'bg-unum-purple text-white shadow-md shadow-unum-purple/25' 
+                            : 'theme-text-muted hover:bg-unum-purple/10 hover:text-unum-purple'
+                        }"
+                    >
+                        <i class="ph-duotone ${cat.icon} text-base"></i>
+                        <span>${cat.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function filterByCategory(catName) {
+            state.selectedCategory = catName;
+            document.getElementById('sectionHeading').textContent = catName === "Barchasi" ? "Mashhur mahsulotlar" : catName;
+            renderCategories();
+            renderProducts();
+        }
+
+        function selectCategoryFromMenu(catName) {
+            toggleCatalogMenu();
+            filterByCategory(catName);
+            scrollToProducts();
+        }
+
+        function toggleDiscountOnlyFilter() {
+            state.discountOnly = !state.discountOnly;
+            const btn = document.getElementById('discountOnlyBtn');
+            if (state.discountOnly) {
+                btn.classList.add('border-rose-500', 'bg-rose-500/10', 'text-rose-500');
+            } else {
+                btn.classList.remove('border-rose-500', 'bg-rose-500/10', 'text-rose-500');
+            }
+            renderProducts();
+        }
+
+        function handlePriceFilter(val) {
+            state.maxPrice = val;
+            renderProducts();
+        }
+
+        function handleSort(val) {
+            state.sortBy = val;
+            renderProducts();
+        }
+
+        // Live Search & Instant Autocomplete
+        function handleSearch(value) {
+            state.searchQuery = value.trim().toLowerCase();
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', state.searchQuery.length === 0);
+            renderProducts();
+            updateSearchAutocomplete();
+        }
+
+        function updateSearchAutocomplete() {
+            const box = document.getElementById('searchAutocomplete');
+            const list = document.getElementById('searchAutocompleteList');
+            if (!state.searchQuery) {
+                box.classList.add('hidden');
+                return;
+            }
+            const matches = productsData.filter(p =>
+                p.title.toLowerCase().includes(state.searchQuery) ||
+                p.category.toLowerCase().includes(state.searchQuery)
+            ).slice(0, 5);
+
+            if (matches.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            list.innerHTML = matches.map(p => `
+                <button onclick="openQuickView(${p.id}); hideSearchSuggestions();" class="w-full px-4 py-2.5 flex items-center gap-3 hover:bg-unum-purple/10 text-left transition">
+                    <img src="${p.images[0]}" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-white">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-xs font-semibold truncate">${p.title}</div>
+                        <div class="text-[11px] text-unum-purple dark:text-[#C084FC] font-bold">${formatSom(p.basePrice)}</div>
+                    </div>
+                    <i class="ph ph-arrow-up-right text-xs theme-text-muted"></i>
+                </button>
+            `).join('');
+            box.classList.remove('hidden');
+        }
+
+        function showSearchSuggestions() {
+            if (state.searchQuery) updateSearchAutocomplete();
+        }
+
+        function hideSearchSuggestions() {
+            document.getElementById('searchAutocomplete').classList.add('hidden');
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = "";
+            handleSearch("");
+            hideSearchSuggestions();
+        }
+
+        function resetAllFilters() {
+            state.selectedCategory = "Barchasi";
+            state.searchQuery = "";
+            state.discountOnly = false;
+            state.maxPrice = "all";
+            state.sortBy = "popular";
+            document.getElementById('searchInput').value = "";
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            document.getElementById('sortSelect').value = "popular";
+            document.getElementById('priceRangeSelect').value = "all";
+            document.getElementById('discountOnlyBtn').classList.remove('border-rose-500', 'bg-rose-500/10', 'text-rose-500');
+            document.getElementById('sectionHeading').textContent = "Mashhur mahsulotlar";
+            renderCategories();
+            renderProducts();
+        }
+
+        function scrollToProducts() {
+            document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 8. PRODUCT GRID RENDERING (With In-Card Morphing Stepper)
+        function renderProducts() {
+            let filtered = productsData.filter(p => {
+                const matchCat = state.selectedCategory === "Barchasi" || p.category === state.selectedCategory;
+                const matchSearch = p.title.toLowerCase().includes(state.searchQuery) || p.category.toLowerCase().includes(state.searchQuery);
+                const matchDiscount = !state.discountOnly || p.discountPct >= 20;
+                const matchPrice = state.maxPrice === "all" || p.basePrice <= parseInt(state.maxPrice, 10);
+                return matchCat && matchSearch && matchDiscount && matchPrice;
+            });
+
+            if (state.sortBy === "price-asc") filtered.sort((a, b) => a.basePrice - b.basePrice);
+            else if (state.sortBy === "price-desc") filtered.sort((a, b) => b.basePrice - a.basePrice);
+            else if (state.sortBy === "rating") filtered.sort((a, b) => b.rating - a.rating);
+
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            document.getElementById('productCountBadge').textContent = `${filtered.length} ta`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const isWishlisted = state.wishlist.includes(product.id);
+                const cartItem = state.cart.find(item => item.id === product.id);
+                const monthlyText = calcMonthlyInstallment(product.basePrice, 12);
+
+                return `
+                    <article class="product-card rounded-2xl transition-all duration-300 flex flex-col overflow-hidden group">
+                        <!-- Product Image -->
+                        <div class="relative aspect-[4/4.2] bg-gray-100 dark:bg-[#1C2030] overflow-hidden cursor-pointer" onclick="openQuickView(${product.id})">
+                            <img 
+                                src="${product.images[0]}" 
+                                alt="${product.title}" 
+                                loading="lazy"
+                                class="product-img w-full h-full object-cover transition-transform duration-500"
+                                onerror="this.src='https://placehold.co/400x420/7000FF/FFE600?text=Unum+Market'"
+                            >
+                            <!-- Discount & Tag Badges -->
+                            <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5">
+                                <span class="bg-rose-500 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-lg shadow-xs">
+                                    -${product.discountPct}%
+                                </span>
+                                <span class="${product.tagColor} text-[10px] font-bold px-2 py-0.5 rounded-lg shadow-xs">
+                                    ${product.tag}
+                                </span>
+                            </div>
+
+                            <!-- Heart Favorite Button -->
+                            <button 
+                                onclick="event.stopPropagation(); toggleWishlist(${product.id}, this)" 
+                                aria-label="Saralanganlar"
+                                class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 dark:bg-[#151823]/90 backdrop-blur-xs shadow-sm flex items-center justify-center transition hover:scale-110"
+                            >
+                                <i class="${isWishlisted ? 'ph-fill ph-heart text-rose-500' : 'ph ph-heart text-gray-600 dark:text-slate-300 hover:text-rose-500'} text-lg"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-3 sm:p-3.5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 onclick="openQuickView(${product.id})" class="text-xs sm:text-[13px] font-medium line-clamp-2 leading-snug hover:text-unum-purple dark:hover:text-[#C084FC] cursor-pointer transition min-h-[34px]">
+                                    ${product.title}
+                                </h3>
+
+                                <!-- Rating -->
+                                <div class="flex items-center space-x-1 mt-1.5 text-[11px] theme-text-muted">
+                                    <i class="ph-fill ph-star text-amber-400 text-xs"></i>
+                                    <span class="font-bold text-gray-800 dark:text-slate-200">${product.rating}</span>
+                                    <span>(${product.reviews} sharh)</span>
+                                </div>
+
+                                <!-- Glowing Installment Pill -->
+                                <div class="mt-2">
+                                    <span class="installment-pill inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md shadow-2xs">
+                                        ${monthlyText}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Price & Morphing Cart Button -->
+                            <div class="mt-3 pt-2 flex items-end justify-between gap-2">
+                                <div>
+                                    <div class="text-[11px] theme-text-muted line-through leading-none">
+                                        ${formatSom(product.oldPrice)}
+                                    </div>
+                                    <div class="text-sm sm:text-[15px] font-extrabold mt-0.5">
+                                        ${formatSom(product.basePrice)}
+                                    </div>
+                                </div>
+
+                                ${cartItem ? `
+                                    <div class="flex items-center bg-unum-purple text-white rounded-xl px-1.5 py-1 space-x-2 font-bold text-xs shadow-md shadow-unum-purple/25">
+                                        <button onclick="updateCartQty(${product.id}, -1)" class="w-6 h-6 rounded-lg hover:bg-white/20 flex items-center justify-center transition">−</button>
+                                        <span class="min-w-[14px] text-center">${cartItem.qty}</span>
+                                        <button onclick="updateCartQty(${product.id}, 1)" class="w-6 h-6 rounded-lg hover:bg-white/20 flex items-center justify-center transition">+</button>
+                                    </div>
+                                ` : `
+                                    <button 
+                                        onclick="addToCart(${product.id})" 
+                                        aria-label="Savatga"
+                                        class="px-3 py-2 rounded-xl bg-unum-purple/10 dark:bg-unum-purpleDark/20 hover:bg-unum-purple text-unum-purple dark:text-[#C084FC] hover:text-white font-bold text-xs flex items-center gap-1 transition shrink-0"
+                                    >
+                                        <i class="ph-bold ph-shopping-bag text-sm"></i>
+                                        <span class="hidden sm:inline">Savatga</span>
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 9. CAROUSEL CONTROLS
+        function updateCarousel() {
+            const track = document.getElementById('heroSlides');
+            track.style.transform = `translateX(-${state.currentSlide * 100}%)`;
+            const dots = document.getElementById('heroDots').children;
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].className = i === state.currentSlide
+                    ? "w-6 h-2 rounded-full bg-white transition-all"
+                    : "w-2 h-2 rounded-full bg-white/50 transition-all";
+            }
+        }
+        function nextSlide() { state.currentSlide = (state.currentSlide + 1) % 3; updateCarousel(); }
+        function prevSlide() { state.currentSlide = (state.currentSlide - 1 + 3) % 3; updateCarousel(); }
+        function goToSlide(idx) { state.currentSlide = idx; updateCarousel(); }
+        function startCarouselAutoPlay() { setInterval(nextSlide, 5500); }
+
+        // 10. CART MANAGEMENT
+        function addToCart(productId, selectedColor = null, selectedVariant = null, customUnitPrice = null) {
+            const p = productsData.find(item => item.id === productId);
+            if (!p) return;
+
+            const color = selectedColor || p.colors[0];
+            const variant = selectedVariant || p.variants[0].label;
+            const unitPrice = customUnitPrice !== null ? customUnitPrice : p.basePrice;
+
+            const existing = state.cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+                existing.color = color;
+                existing.variant = variant;
+                existing.unitPrice = unitPrice;
+            } else {
+                state.cart.push({ id: productId, qty: 1, color, variant, unitPrice });
+            }
+
+            renderProducts();
+            updateCartUI();
+            showToast(`«${p.title.slice(0, 26)}...» savatga qo'shildi`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const idx = state.cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            renderProducts();
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.id !== productId);
+            renderProducts();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+            document.getElementById('mobileCartBadge').textContent = totalItems;
+            document.getElementById('cartDrawerCount').textContent = `${totalItems} mahsulot`;
+
+            const listEl = document.getElementById('cartItemsList');
+            const footerEl = document.getElementById('cartFooter');
+
+            if (state.cart.length === 0) {
+                footerEl.classList.add('hidden');
+                listEl.innerHTML = `
+                    <div class="text-center py-14">
+                        <div class="w-20 h-20 rounded-full bg-unum-purple/10 text-unum-purple flex items-center justify-center mx-auto mb-4">
+                            <i class="ph-duotone ph-shopping-bag text-4xl"></i>
+                        </div>
+                        <h4 class="text-base font-bold">Savatingiz hozircha bo'sh</h4>
+                        <p class="text-xs theme-text-muted mt-1 max-w-xs mx-auto">Bosh sahifadagi chegirmali mahsulotlardan o'zingizga yoqqanini tanlang.</p>
+                        <button onclick="toggleDrawer('cartDrawer')" class="mt-5 bg-unum-purple text-white text-xs font-bold px-5 py-2.5 rounded-xl">
+                            Xaridga qaytish
+                        </button>
+                    </div>
+                `;
+                updateDeliveryProgress(0);
+                return;
+            }
+
+            footerEl.classList.remove('hidden');
+
+            let subtotal = 0;
+            listEl.innerHTML = state.cart.map(item => {
+                const p = productsData.find(prod => prod.id === item.id);
+                const itemTotal = item.unitPrice * item.qty;
+                subtotal += itemTotal;
+
+                return `
+                    <div class="flex gap-3.5 theme-elevated border theme-border rounded-2xl p-3">
+                        <img src="${p.images[0]}" alt="${p.title}" class="w-20 h-20 rounded-xl object-cover bg-white shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="text-xs font-semibold line-clamp-2">${p.title}</h4>
+                                <button onclick="removeFromCart(${p.id})" class="theme-text-muted hover:text-rose-500 transition">
+                                    <i class="ph ph-trash text-base"></i>
+                                </button>
+                            </div>
+                            <p class="text-[11px] theme-text-muted mt-0.5">${item.color} • ${item.variant}</p>
+                            <div class="flex items-center justify-between mt-2.5">
+                                <div class="flex items-center theme-surface border theme-border rounded-lg px-2 py-0.5 space-x-2.5 text-xs font-bold">
+                                    <button onclick="updateCartQty(${p.id}, -1)" class="hover:text-unum-purple">−</button>
+                                    <span>${item.qty}</span>
+                                    <button onclick="updateCartQty(${p.id}, 1)" class="hover:text-unum-purple">+</button>
+                                </div>
+                                <span class="text-xs sm:text-sm font-extrabold">${formatSom(itemTotal)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            let discountRate = 0;
+            if (state.promoCode === 'UNUM2026') discountRate = 0.10;
+            if (state.promoCode === 'TUN15') discountRate = 0.15;
+
+            const discount = Math.round(subtotal * discountRate);
+            const finalTotal = subtotal - discount;
+
+            document.getElementById('cartSubtotal').textContent = formatSom(subtotal);
+            if (discountRate > 0) {
+                document.getElementById('cartDiscountRow').classList.remove('hidden');
+                document.getElementById('cartDiscountAmount').textContent = `-${formatSom(discount)}`;
+            } else {
+                document.getElementById('cartDiscountRow').classList.add('hidden');
+            }
+            document.getElementById('cartTotal').textContent = formatSom(finalTotal);
+            document.getElementById('checkoutTotalAmount').textContent = formatSom(finalTotal);
+
+            updateDeliveryProgress(subtotal);
+        }
+
+        function updateDeliveryProgress(subtotal) {
+            const threshold = 250000;
+            const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+            document.getElementById('deliveryProgressBar').style.width = `${pct}%`;
+
+            const textEl = document.getElementById('deliveryProgressText');
+            if (subtotal >= threshold) {
+                textEl.innerHTML = `<span class="text-emerald-500 font-bold">Tabriklaymiz! Yetkazib berish bepul! 🎉</span>`;
+            } else {
+                const left = threshold - subtotal;
+                textEl.innerHTML = `Bepul yetkazib berishgacha yana <strong>${formatSom(left)}</strong> qoldi`;
+            }
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById('promoInput').value.trim().toUpperCase();
+            if (code === "UNUM2026") {
+                state.promoCode = "UNUM2026";
+                document.getElementById('promoAppliedText').innerHTML = `<i class="ph-fill ph-check-circle"></i> UNUM2026 (-10% chegirma) qo'llandi!`;
+                document.getElementById('promoAppliedBanner').classList.remove('hidden');
+                updateCartUI();
+                showToast("Promokod UNUM2026 qo'llandi (-10%)!");
+            } else if (code === "TUN15") {
+                state.promoCode = "TUN15";
+                document.getElementById('promoAppliedText').innerHTML = `<i class="ph-fill ph-check-circle"></i> TUN15 (-15% tungi chegirma) qo'llandi!`;
+                document.getElementById('promoAppliedBanner').classList.remove('hidden');
+                updateCartUI();
+                showToast("Tungi promokod TUN15 qo'llandi (-15%)!");
+            } else {
+                showToast("Noto'g'ri kod. UNUM2026 yoki TUN15 ni kiriting!");
+            }
+        }
+
+        function removePromoCode() {
+            state.promoCode = null;
+            document.getElementById('promoInput').value = "";
+            document.getElementById('promoAppliedBanner').classList.add('hidden');
+            updateCartUI();
+        }
+
+        function copyPromoCode(code) {
+            const temp = document.createElement("textarea");
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast(`Promokod nusxalandi: ${code}`);
+        }
+
+        // 11. WISHLIST MANAGEMENT
+        function toggleWishlist(productId, btnEl = null) {
+            const idx = state.wishlist.indexOf(productId);
+            if (idx === -1) {
+                state.wishlist.push(productId);
+                showToast("Saralanganlarga qo'shildi ❤️");
+            } else {
+                state.wishlist.splice(idx, 1);
+                showToast("Saralanganlardan olib tashlandi");
+            }
+            if (btnEl) {
+                btnEl.classList.add('animate-heart');
+                setTimeout(() => btnEl.classList.remove('animate-heart'), 350);
+            }
+            renderProducts();
+            updateWishlistUI();
+        }
+
+        function clearWishlist() {
+            state.wishlist = [];
+            renderProducts();
+            updateWishlistUI();
+            showToast("Saralanganlar ro'yxati tozalandi");
+        }
+
+        function updateWishlistUI() {
+            const count = state.wishlist.length;
+            const badge = document.getElementById('wishlistBadge');
+            const mobBadge = document.getElementById('mobileWishBadge');
+            badge.textContent = count;
+            mobBadge.textContent = count;
+            badge.classList.toggle('hidden', count === 0);
+            mobBadge.classList.toggle('hidden', count === 0);
+            document.getElementById('wishlistDrawerCount').textContent = count;
+
+            const list = document.getElementById('wishlistItemsList');
+            if (count === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-14">
+                        <div class="w-16 h-16 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto mb-3">
+                            <i class="ph-duotone ph-heart text-3xl"></i>
+                        </div>
+                        <h4 class="text-sm font-bold">Saralangan mahsulotlar yo'q</h4>
+                        <p class="text-xs theme-text-muted mt-1">Yoqqan mahsulotlarni yurakcha orqali saqlang.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = state.wishlist.map(id => {
+                const p = productsData.find(item => item.id === id);
+                if (!p) return "";
+                return `
+                    <div class="flex gap-3 theme-elevated border theme-border rounded-2xl p-3 items-center">
+                        <img src="${p.images[0]}" alt="${p.title}" class="w-16 h-16 rounded-xl object-cover bg-white shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-semibold line-clamp-2">${p.title}</h4>
+                            <div class="text-xs font-extrabold text-unum-purple dark:text-[#C084FC] mt-1">${formatSom(p.basePrice)}</div>
+                        </div>
+                        <div class="flex flex-col space-y-1.5">
+                            <button onclick="addToCart(${p.id})" class="p-2 rounded-xl bg-unum-purple text-white hover:bg-unum-purpleHover transition" title="Savatga">
+                                <i class="ph-bold ph-shopping-bag text-sm"></i>
+                            </button>
+                            <button onclick="toggleWishlist(${p.id})" class="p-2 rounded-xl theme-surface border theme-border hover:text-rose-500 transition" title="O'chirish">
+                                <i class="ph ph-trash text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 12. QUICK-VIEW MODAL & INSTALLMENT CALCULATOR (3, 6, 12, 24 MONTHS)
+        let qvProduct = null;
+        let qvMonths = 12;
+        let qvColor = "";
+        let qvVariantIdx = 0;
+
+        function openQuickView(productId) {
+            const p = productsData.find(item => item.id === productId);
+            if (!p) return;
+            qvProduct = p;
+            qvMonths = 12;
+            qvColor = p.colors[0];
+            qvVariantIdx = 0;
+
+            renderQuickViewContent();
+            document.getElementById('quickViewModal').classList.remove('hidden');
+            document.getElementById('backdrop').classList.remove('hidden');
+        }
+
+        function renderQuickViewContent() {
+            const p = qvProduct;
+            const activeVariant = p.variants[qvVariantIdx];
+            const currentPrice = p.basePrice + activeVariant.delta;
+            const currentOldPrice = p.oldPrice + activeVariant.delta;
+            const monthly = Math.round(currentPrice / qvMonths);
+
+            document.getElementById('quickViewContent').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <!-- Gallery -->
+                    <div class="space-y-3">
+                        <div class="bg-gray-100 dark:bg-[#1C2030] rounded-2xl overflow-hidden aspect-square flex items-center justify-center relative">
+                            <img id="qvMainImg" src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-rose-500 text-white text-xs font-extrabold px-3 py-1 rounded-xl">-${p.discountPct}%</span>
+                        </div>
+                        ${p.images.length > 1 ? `
+                            <div class="flex gap-2">
+                                ${p.images.map(img => `
+                                    <button onclick="document.getElementById('qvMainImg').src='${img}'" class="w-16 h-16 rounded-xl overflow-hidden border-2 border-unum-purple">
+                                        <img src="${img}" class="w-full h-full object-cover">
+                                    </button>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Info & Installment Calculator -->
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-2 text-xs theme-text-muted">
+                                <span class="theme-elevated border theme-border px-2.5 py-0.5 rounded-md font-semibold">${p.category}</span>
+                                <span class="flex items-center text-amber-400 font-bold"><i class="ph-fill ph-star mr-1"></i> ${p.rating}</span>
+                                <span>(${p.reviews} sharh)</span>
+                            </div>
+
+                            <h2 class="font-display text-lg sm:text-xl font-extrabold mt-2.5 leading-snug">${p.title}</h2>
+
+                            <!-- Color Selector -->
+                            <div class="mt-4">
+                                <span class="text-xs theme-text-muted">Rang: <strong>${qvColor}</strong></span>
+                                <div class="flex flex-wrap gap-2 mt-1.5">
+                                    ${p.colors.map(c => `
+                                        <button onclick="qvColor='${c}'; renderQuickViewContent();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                                            qvColor === c 
+                                            ? 'border-unum-purple bg-unum-purple/15 text-unum-purple dark:text-[#C084FC]' 
+                                            : 'theme-border theme-elevated'
+                                        }">${c}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Storage / Size Variant Selector -->
+                            <div class="mt-3.5">
+                                <span class="text-xs theme-text-muted">Xotira / O'lcham: <strong>${activeVariant.label}</strong></span>
+                                <div class="flex flex-wrap gap-2 mt-1.5">
+                                    ${p.variants.map((v, idx) => `
+                                        <button onclick="qvVariantIdx=${idx}; renderQuickViewContent();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                                            qvVariantIdx === idx 
+                                            ? 'border-unum-purple bg-unum-purple/15 text-unum-purple dark:text-[#C084FC]' 
+                                            : 'theme-border theme-elevated'
+                                        }">${v.label}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Interactive Installment Calculator (3, 6, 12, 24 oy) -->
+                            <div class="mt-5 theme-elevated border theme-border rounded-2xl p-3.5">
+                                <div class="flex items-center justify-between text-xs font-bold mb-2">
+                                    <span>Muddatli to'lov kalkulyatori:</span>
+                                    <span class="installment-pill px-2 py-0.5 rounded text-[10px] font-extrabold">0% boshlang'ich to'lov</span>
+                                </div>
+                                <div class="grid grid-cols-4 gap-1.5 theme-surface p-1 rounded-xl border theme-border">
+                                    ${[3, 6, 12, 24].map(m => `
+                                        <button onclick="qvMonths=${m}; renderQuickViewContent();" class="py-1.5 rounded-lg text-xs font-bold transition ${
+                                            qvMonths === m 
+                                            ? 'bg-unum-purple text-white shadow-xs' 
+                                            : 'theme-text-muted hover:text-unum-purple'
+                                        }">${m} oy</button>
+                                    `).join('')}
+                                </div>
+                                <div class="mt-2.5 flex items-center justify-between">
+                                    <span class="text-xs theme-text-muted">Oylik to'lov:</span>
+                                    <span class="installment-pill font-extrabold text-sm px-2.5 py-0.5 rounded-lg">
+                                        ${formatSom(monthly)} / oyiga
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Specs -->
+                            <ul class="mt-4 space-y-1.5 text-xs theme-text-muted">
+                                ${p.specs.map(s => `<li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-unum-purple"></i> ${s}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Bottom Actions -->
+                        <div class="mt-6 pt-4 border-t theme-border">
+                            <div class="flex items-baseline space-x-3 mb-3">
+                                <span class="text-2xl font-extrabold">${formatSom(currentPrice)}</span>
+                                <span class="text-sm theme-text-muted line-through">${formatSom(currentOldPrice)}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="addToCart(${p.id}, '${qvColor}', '${activeVariant.label}', ${currentPrice}); closeQuickView();" class="bg-unum-purple hover:bg-unum-purpleHover text-white font-bold text-xs sm:text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                                    <i class="ph-bold ph-shopping-bag"></i>
+                                    <span>Savatga qo'shish</span>
+                                </button>
+                                <button onclick="addToCart(${p.id}, '${qvColor}', '${activeVariant.label}', ${currentPrice}); closeQuickView(); openCheckoutModal();" class="bg-unum-purple/15 hover:bg-unum-purple/25 text-unum-purple dark:text-[#C084FC] font-bold text-xs sm:text-sm py-3 rounded-xl transition">
+                                    Tezkor xarid
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickViewModal').classList.add('hidden');
+            document.getElementById('backdrop').classList.add('hidden');
+        }
+
+        // 13. DRAWERS, MODALS & OVERLAYS
+        function toggleDrawer(drawerId) {
+            const drawer = document.getElementById(drawerId);
+            const backdrop = document.getElementById('backdrop');
+            const isClosed = drawer.classList.contains('translate-x-full');
+            closeAllOverlays();
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            }
+        }
+
+        function toggleCatalogMenu() {
+            const menu = document.getElementById('catalogMegaMenu');
+            const icon = document.getElementById('catalogIcon');
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                icon.className = "ph-bold ph-x text-xl";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "ph-bold ph-squares-four text-xl";
+            }
+        }
+
+        function toggleCityDropdown() {
+            document.getElementById('cityDropdown').classList.toggle('hidden');
+        }
+
+        function selectCity(cityName) {
+            document.getElementById('selectedCity').textContent = cityName;
+            document.getElementById('cityDropdown').classList.add('hidden');
+            showToast(`Shahar tanlandi: ${cityName}`);
+        }
+
+        function openCheckoutModal() {
+            closeAllOverlays();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+            document.getElementById('backdrop').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+            document.getElementById('backdrop').classList.add('hidden');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            closeCheckoutModal();
+            state.cart = [];
+            state.promoCode = null;
+            renderProducts();
+            updateCartUI();
+            showToast("Buyurtmangiz muvaffaqiyatli qabul qilindi! 🎉");
+        }
+
+        function openAuthModal() {
+            closeAllOverlays();
+            document.getElementById('authModal').classList.remove('hidden');
+            document.getElementById('backdrop').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+            document.getElementById('backdrop').classList.add('hidden');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const name = document.getElementById('authNameInput').value.trim() || "Foydalanuvchi";
+            document.getElementById('userHeaderLabel').textContent = name;
+            closeAuthModal();
+            showToast(`Xush kelibsiz, ${name}!`);
+        }
+
+        function closeAllOverlays() {
+            document.getElementById('cartDrawer').classList.add('translate-x-full');
+            document.getElementById('wishlistDrawer').classList.add('translate-x-full');
+            document.getElementById('quickViewModal').classList.add('hidden');
+            document.getElementById('checkoutModal').classList.add('hidden');
+            document.getElementById('authModal').classList.add('hidden');
+            document.getElementById('catalogMegaMenu').classList.add('hidden');
+            document.getElementById('catalogIcon').className = "ph-bold ph-squares-four text-xl";
+            document.getElementById('backdrop').classList.add('hidden');
+            hideSearchSuggestions();
+        }
+
+        // 14. TOAST FEEDBACK
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
